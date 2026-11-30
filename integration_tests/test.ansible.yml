@@ -1,0 +1,24 @@
+- name: Install GPU drivers
+  hosts: all
+  become: true
+  roles:
+    - role: gpu_install_role
+      gpu_install_vendor: nvidia
+      gpu_install_driver_version: 620.70.10
+      gpu_install_library_version: 12.8
+
+- name: Verify Nvidia Driver works
+  hosts: all
+  tasks:
+    - name: Verify nvidia-smi is present
+      ansible.builtin.shell: which nvidia-smi
+      changed_when: false
+      failed_when: which_res.rc != 0
+      register: which_res
+    
+    - name: Ensure nvidia-smi works
+      ansible.builtin.command: /usr/bin/nvidia-smi
+      changed_when: false
+      register: nvidia_smi
+      failed_when: nvidia_smi.rc != 0
+        
