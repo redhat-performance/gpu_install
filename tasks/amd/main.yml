@@ -11,7 +11,7 @@
         gpu_install_driver_version: "{{ gpu_install_driver_version | ternary(gpu_install_driver_version, driver_version_default.amd) }}"
     - name: Set default library version
       ansible.builtin.set_fact:
-        gpu_install_library_version: "{{ gpu_install_library_version | ternary(gpu_install_driver_version, library_version_default.amd) }}"
+        gpu_install_library_version: "{{ gpu_install_library_version | ternary(gpu_install_library_version, library_version_default.amd) }}"
 
 - name: Prepare system facts
   ansible.builtin.include_tasks:
