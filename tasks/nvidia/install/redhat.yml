@@ -24,7 +24,7 @@
 - name: Install Nvidia drivers
   ansible.builtin.dnf:
     name:
-      - "@nvidia-driver:latest-dkms"
+      - "@nvidia-driver"
   notify:
     - Reboot system
   when: not gpu_install_dry_run
